@@ -1,0 +1,19 @@
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+  <div class="row w-100">
+    <div class="col-10 mx-auto bg-warning border  rounded" style="height: 70vh;">
+      <h2>Parent Component</h2>
+      <div class="form-group">
+        <label for="exampleInputPassword1">This data Come from child component: </label>
+        <label for="exampleInputPassword1">{{parentdata}}</label>
+        <br>
+        <label for="exampleInputPassword1">This data pass to child component: </label>
+        <label for="exampleInputPassword1">{{childdata}}</label>
+        <input type="text" class="form-control mt-2 mb-2" placeholder="Enter Child compoent data" style="width: 30vw;"
+          [(ngModel)]="childdata" (ngModelChange)="GetChildata($event)">
+      </div>
+      <button class="btn btn-success" (click)="CallChildFunction()">Parent Alert</button>
+      <app-child [ChildData]="childdata" (ChildEmitter)="parentdata=$event" (ParentFunction)="ParentAlter()"></app-child>
+    </div>
+  </div>
+</div>
+<!-- <app-child></app-child> -->

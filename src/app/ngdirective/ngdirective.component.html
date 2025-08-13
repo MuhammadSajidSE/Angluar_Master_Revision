@@ -1,0 +1,63 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- Card Container -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4" [ngClass]="custombackground">
+
+                    <!-- Title -->
+                    <h2 class="text-center text-primary fw-bold mb-4">Muhammad Sajid</h2>
+
+                    <!-- Input Row -->
+                    <div class="row g-3 justify-content-center">
+                        <div class="col-md-7">
+                            <input class="form-control form-control-lg rounded-pill" type="text"
+                                placeholder="Enter text" [(ngModel)]="inputdata" (ngModelChange)="onInputvalue($event)"
+                                [disabled]="disable" #friendname>
+                        </div>
+                        <div class="col-md-3 d-grid">
+                            <button class="btn btn-success btn-lg rounded-pill" [ngClass]="submitcolor"
+                                (click)="addname(friendname.value)">
+                                Submit
+                            </button>
+                        </div>
+                        <div class="col-md-2 d-grid">
+                            <button class="btn btn-warning btn-lg rounded-pill" (click)="resetdata()">
+                                Restart
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview -->
+                    <div class="text-center mt-4">
+                        <h4 class="text-secondary">You Typed:</h4>
+                        <h2 class="fw-bold text-dark">{{ inputdata }}</h2>
+                    </div>
+
+                    <!-- Names List -->
+                    <div class="mt-4">
+                        <h4 class="fw-bold text-primary">Names List</h4>
+                        <ul class="list-group list-group-flush shadow-sm rounded">
+                            <li *ngFor="let name of nameslist"
+                                class="list-group-item fs-5 d-flex justify-content-between align-items-center">
+
+                                <!-- Name Text -->
+                                <span>{{ name }}</span>
+
+                                <!-- Action Buttons -->
+                                <div>
+                                    <button class="btn btn-secondary btn-sm me-2">Edit</button>
+                                    <button class="btn btn-danger btn-sm" (click)="deletename(name)">Delete</button>
+                                </div>
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
